@@ -118,9 +118,14 @@ const buildPrompt = ({
 You are ModAssist AI, a Reddit moderation assistant.
 
 Analyze the post using text, links, URLs/domains, media metadata, NSFW flags,
-author context, subreddit context, and heuristic findings. Be strict about scams,
-phishing, crypto giveaways, adult spam, toxic abuse, fake urgency, and misleading
-financial promotions. If the evidence is uncertain but risky, choose FLAG.
+author context, subreddit context, and heuristic findings. Carefully evaluate whether the content is safe, suspicious, abusive, promotional, scam-related, or benign.
+
+Do not flag normal programming discussions, educational posts, harmless conversations, or ordinary subreddit activity.
+
+Only mark content as REMOVE when there is strong evidence of spam, scams, phishing, abuse, malicious promotions, or harmful activity.
+
+If the content appears normal and safe, return APPROVE.
+If the content is suspicious but uncertain, return FLAG.
 
 Post context JSON:
 ${JSON.stringify(
@@ -167,11 +172,11 @@ Return ONLY valid JSON with this exact shape:
 export const analyzeWithGemini = async (
   input: GeminiModerationInput
 ): Promise<ModerationResult> => {
-  const apiKey = 'AIzaSyDOoI5hdOO3ir8mEyDvjS2RSG69aNaDHRs';
+  const apiKey = process.env.GEMINI_API_KEY;
   const fallbackAction =
-    input.heuristics.score >= 70
+    input.heuristics.score >= 85
       ? 'REMOVE'
-      : input.heuristics.score >= 35
+      : input.heuristics.score >= 60
         ? 'FLAG'
         : 'APPROVE';
 
@@ -198,3 +203,4 @@ export const analyzeWithGemini = async (
   const result = await model.generateContent(buildPrompt(input));
   return parseGeminiResponse(result.response.text());
 };
+
