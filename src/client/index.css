@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+@keyframes toastSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) translateX(12px) scale(0.96);
+  }
+
+  12% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+  }
+
+  88% {
+    opacity: 1;
+    transform: translateY(0) translateX(0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) translateX(10px) scale(0.98);
+  }
+}
+
+.animate-toast {
+  animation: toastSlide 4.2s ease forwards;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-in {
+  animation: cardIn 280ms ease both;
+}
+
+@keyframes tabIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tab-in {
+  animation: tabIn 220ms ease both;
+}
+
+@keyframes shimmer {
+  0% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.55;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.4s ease-in-out infinite;
+}
